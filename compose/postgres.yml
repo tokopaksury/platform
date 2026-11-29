@@ -1,0 +1,24 @@
+services:
+  product-db:
+    image: postgres:17
+    profiles: ["product", "all"]
+    environment:
+      POSTGRES_DB: product_db
+      POSTGRES_USER: ${PRODUCT_DB_USER}
+      POSTGRES_PASSWORD: ${PRODUCT_DB_PASSWORD}
+    ports: ["5433:5432"]
+    volumes: [product-db-data:/var/lib/postgresql/data]
+
+  order-db:
+    image: postgres:17
+    profiles: ["order", "all"]
+    environment:
+      POSTGRES_DB: order_db
+      POSTGRES_USER: ${ORDER_DB_USER}
+      POSTGRES_PASSWORD: ${ORDER_DB_PASSWORD}
+    ports: ["5434:5432"]
+    volumes: [order-db-data:/var/lib/postgresql/data]
+
+volumes:
+  product-db-data:
+  order-db-data:
