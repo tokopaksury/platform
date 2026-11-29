@@ -1,3 +1,11 @@
 include:
   - compose/postgres.yml
   - compose/kafka.yml
+
+services:
+  adminer:
+    image: ghcr.io/agungdh/adminer
+    restart: always
+    profiles: ["product", "order", "all"]
+    ports:
+      - "127.0.0.1:8083:8080"
