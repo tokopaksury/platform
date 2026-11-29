@@ -1,4 +1,10 @@
 services:
+  adminer:
+    image: ghcr.io/agungdh/adminer
+    restart: always
+    ports:
+      - "127.0.0.1:8083:8080"
+
   product-db:
     image: postgres:17
     profiles: ["product", "all"]
